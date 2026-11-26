@@ -158,6 +158,7 @@ func runCommand(args []string, stdout, stderr io.Writer) int {
 	return reportResult(res, stdout, stderr)
 }
 
+// this is a test function to test the reportResult function
 func resolveWorkspace(ctx context.Context, opts runOptions, stderr io.Writer) (dir, fileBase string, cleanup func(), err error) {
 	if opts.repo != "" {
 		root, cloneErr := scm.CloneToTemp(ctx, opts.repo, opts.sha)
