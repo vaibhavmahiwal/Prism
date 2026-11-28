@@ -1,33 +1,36 @@
 CREATE TABLE jobs (
-    id TEXT PRIMARY KEY NOT NULL,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     repo TEXT NOT NULL,
     clone_url TEXT NOT NULL,
     commit_sha TEXT NOT NULL,
     branch TEXT NOT NULL,
+    pipeline_name TEXT NOT NULL,
     status TEXT NOT NULL CHECK (status IN ('queued', 'running', 'passed', 'failed', 'cancelled')),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    started_at TEXT,
-    finished_at TEXT
+    error TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL,
+    started_at INTEGER,
+    finished_at INTEGER
 );
 
 CREATE TABLE steps (
-    id TEXT PRIMARY KEY NOT NULL,
-    job_id TEXT NOT NULL REFERENCES jobs(id),
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    job_id INTEGER NOT NULL REFERENCES jobs(id),
     name TEXT NOT NULL,
     position INTEGER NOT NULL,
-    status TEXT NOT NULL,
-    exit_code INTEGER,
-    started_at TEXT,
-    finished_at TEXT,
+    status TEXT NOT NULL CHECK (status IN ('pending', 'running', 'passed', 'failed', 'errored', 'skipped', 'cancelled')),
+    exit_code INTEGER NOT NULL DEFAULT 0,
+    error TEXT NOT NULL DEFAULT '',
+    started_at INTEGER,
+    finished_at INTEGER,
     UNIQUE (job_id, position)
 );
 
 CREATE TABLE log_lines (
-    id INTEGER PRIMARY KEY,
-    step_id TEXT NOT NULL REFERENCES steps(id),
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    step_id INTEGER NOT NULL REFERENCES steps(id),
     seq INTEGER NOT NULL,
     text TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_at INTEGER NOT NULL,
     UNIQUE (step_id, seq)
 );
 
