@@ -14,7 +14,7 @@ CREATE TABLE jobs (
 
 CREATE TABLE steps (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    job_id INTEGER NOT NULL REFERENCES jobs(id),
+    job_id INTEGER NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
     name TEXT NOT NULL,
     position INTEGER NOT NULL,
     status TEXT NOT NULL CHECK (status IN ('pending', 'running', 'passed', 'failed', 'errored', 'skipped', 'cancelled')),
@@ -27,7 +27,7 @@ CREATE TABLE steps (
 
 CREATE TABLE log_lines (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    step_id INTEGER NOT NULL REFERENCES steps(id),
+    step_id INTEGER NOT NULL REFERENCES steps(id) ON DELETE CASCADE,
     seq INTEGER NOT NULL,
     text TEXT NOT NULL,
     created_at INTEGER NOT NULL,

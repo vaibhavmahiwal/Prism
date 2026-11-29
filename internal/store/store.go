@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"errors"
 	"time"
 )
@@ -119,3 +120,19 @@ var (
 	ErrInvalidTransition = errors.New("invalid state transition")
 	ErrInvalidStatus     = errors.New("invalid status")
 )
+
+// Store defines the operations for persisting and retrieving jobs, steps, and logs.
+type Store interface {
+	CreateJob(ctx context.Context, input CreateJobInput) (Job, error)
+	GetJob(ctx context.Context, id int64) (Job, error)
+	ListJobs(ctx context.Context, filter JobFilter) ([]Job, error)
+	UpdateJobStatus(ctx context.Context, id int64, status JobStatus, reason string) error
+	CreateSteps(ctx context.Context, jobID int64, steps []StepInput) ([]Step, error)
+	ListSteps(ctx context.Context, jobID int64) ([]Step, error)
+	StartStep(ctx context.Context, stepID int64) error
+	FinishStep(ctx context.Context, stepID int64, result StepResultInput) error
+	AppendLogLines(ctx context.Context, stepID int64, lines []string) (int64, error)
+	ListLogLines(ctx context.Context, stepID int64, afterSeq int64) ([]LogLine, error)
+	Close() error
+}
+
