@@ -1,6 +1,9 @@
 package store
 
-import "time"
+import (
+	"errors"
+	"time"
+)
 
 type JobStatus string
 
@@ -49,7 +52,7 @@ func (s StepStatus) Valid() bool {
 }
 
 func (s StepStatus) Terminal() bool {
-	return s == StepStatusPassed || s == StepStatusFailed || s == StepStatusCancelled
+	return s == StepStatusPassed || s == StepStatusFailed || s == StepStatusErrored || s == StepStatusSkipped || s == StepStatusCancelled
 }
 
 type Job struct {
@@ -85,3 +88,34 @@ type LogLine struct {
 	Text      string    `json:"text"`
 	CreatedAt time.Time `json:"created_at"`
 }
+
+type CreateJobInput struct {
+	Repo         string
+	CloneURL     string
+	CommitSHA    string
+	Branch       string
+	PipelineName string
+}
+type StepInput struct {
+	Name     string
+	Position int
+}
+
+type StepResultInput struct {
+	Status   StepStatus
+	ExitCode int
+	Error    string
+}
+
+type JobFilter struct {
+	Status JobStatus
+	Limit  int
+	Offset int
+}
+
+// Sentinel errors.
+var (
+	ErrNotFound          = errors.New("not found")
+	ErrInvalidTransition = errors.New("invalid state transition")
+	ErrInvalidStatus     = errors.New("invalid status")
+)
