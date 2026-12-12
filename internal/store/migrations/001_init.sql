@@ -1,4 +1,4 @@
-CREATE TABLE jobs (
+CREATE TABLE IF NOT EXISTS jobs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     repo TEXT NOT NULL,
     clone_url TEXT NOT NULL,
@@ -12,7 +12,7 @@ CREATE TABLE jobs (
     finished_at INTEGER
 );
 
-CREATE TABLE steps (
+CREATE TABLE IF NOT EXISTS steps (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     job_id INTEGER NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
     name TEXT NOT NULL,
@@ -25,7 +25,7 @@ CREATE TABLE steps (
     UNIQUE (job_id, position)
 );
 
-CREATE TABLE log_lines (
+CREATE TABLE IF NOT EXISTS log_lines (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     step_id INTEGER NOT NULL REFERENCES steps(id) ON DELETE CASCADE,
     seq INTEGER NOT NULL,
@@ -34,6 +34,6 @@ CREATE TABLE log_lines (
     UNIQUE (step_id, seq)
 );
 
-CREATE INDEX idx_jobs_status_created_at ON jobs (status, created_at);
-CREATE INDEX idx_steps_job_id_position ON steps (job_id, position);
-CREATE INDEX idx_log_lines_step_id_seq ON log_lines (step_id, seq);
+CREATE INDEX IF NOT EXISTS idx_jobs_status_created_at ON jobs (status, created_at);
+CREATE INDEX IF NOT EXISTS idx_steps_job_id_position ON steps (job_id, position);
+CREATE INDEX IF NOT EXISTS idx_log_lines_step_id_seq ON log_lines (step_id, seq);

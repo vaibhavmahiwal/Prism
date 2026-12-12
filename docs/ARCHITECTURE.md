@@ -47,7 +47,7 @@ Implemented through Phase 2, with Phase 3 half done:
 | `internal/scm` | Clone a repo, check out an exact commit | `git` via `os/exec` | Done |
 | `internal/runner` | Run pipeline steps in order through `Executor` | `pipeline`, `executor` | Done |
 | `cmd/mini-ci` | CLI wiring: flags, workspace, signals, exit codes | all of the above | Done |
-| `internal/store` | Jobs, steps, log lines behind a `Store` interface | SQLite driver | Planned |
+| `internal/store` | Jobs, steps, log lines behind a `Store` interface | SQLite driver | Done |
 | `internal/queue` | Feed queued jobs to workers | `store` or channel | Planned |
 | `internal/worker` | Pool, per-job context, status transitions, shutdown | `Executor`, `Store`, `runner` | Planned |
 | `internal/api` | Webhook, job endpoints, SSE log stream | `store`, `worker` | Planned |
@@ -157,7 +157,7 @@ internal/scm/       git clone at a commit
 internal/runner/    step orchestration, Result and summary
 docs/               this documentation set
 web/                plain HTML + JS (planned)
-migrations/         SQL schema (planned)
+internal/store/migrations/  SQL schema, embedded by the store package
 ```
 
 ## How to verify the current state

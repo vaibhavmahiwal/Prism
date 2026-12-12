@@ -135,4 +135,3 @@ type Store interface {
 	ListLogLines(ctx context.Context, stepID int64, afterSeq int64) ([]LogLine, error)
 	Close() error
 }
-
